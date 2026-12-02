@@ -55,24 +55,24 @@
 
       <section class="section-block">
         <div class="container checkout-layout">
-          <div class="checkout-panel">
+          <form class="checkout-panel" id="checkoutForm">
             <p class="eyebrow">Shipping details</p>
             <div class="checkout-form-grid" style="margin-top:18px;">
-              <div class="form-field"><label>First name</label><input type="text" placeholder="Your first name"></div>
-              <div class="form-field"><label>Last name</label><input type="text" placeholder="Your last name"></div>
-              <div class="form-field" style="grid-column:1/-1;"><label>Email</label><input type="email" placeholder="you@example.com"></div>
-              <div class="form-field" style="grid-column:1/-1;"><label>Address</label><input type="text" placeholder="Street, number, apartment"></div>
-              <div class="form-field"><label>City</label><input type="text" placeholder="City"></div>
-              <div class="form-field"><label>Postal code</label><input type="text" placeholder="Postal code"></div>
+              <div class="form-field"><label for="checkoutFirstName">First name</label><input id="checkoutFirstName" name="firstName" type="text" placeholder="Your first name" required></div>
+              <div class="form-field"><label for="checkoutLastName">Last name</label><input id="checkoutLastName" name="lastName" type="text" placeholder="Your last name" required></div>
+              <div class="form-field" style="grid-column:1/-1;"><label for="checkoutEmail">Email</label><input id="checkoutEmail" name="email" type="email" placeholder="you@example.com" required></div>
+              <div class="form-field" style="grid-column:1/-1;"><label for="checkoutAddress">Address</label><input id="checkoutAddress" name="address" type="text" placeholder="Street, number, apartment" required></div>
+              <div class="form-field"><label for="checkoutCity">City</label><input id="checkoutCity" name="city" type="text" placeholder="City" required></div>
+              <div class="form-field"><label for="checkoutPostalCode">Postal code</label><input id="checkoutPostalCode" name="postalCode" type="text" placeholder="Postal code" required></div>
               <div class="form-field" style="grid-column:1/-1;"><label>Order note</label><textarea placeholder="Optional note for delivery"></textarea></div>
             </div>
             <div style="margin-top:28px;">
               <p class="eyebrow">Payment</p>
-              <div class="payment-option"><input type="radio" checked><span>Card payment</span></div>
-              <div class="payment-option" style="margin-top:10px;"><input type="radio"><span>Cash on delivery</span></div>
+              <div class="payment-option"><input id="paymentCard" name="paymentMethod" type="radio" value="card" checked><label for="paymentCard">Card payment</label></div>
+              <div class="payment-option" style="margin-top:10px;"><input id="paymentDelivery" name="paymentMethod" type="radio" value="delivery"><label for="paymentDelivery">Cash on delivery</label></div>
             </div>
-            <button class="btn btn-primary" style="margin-top:24px;">Place order</button>
-          </div>
+            <button class="btn btn-primary" id="placeOrderButton" type="submit" style="margin-top:24px;">Place order</button>
+          </form>
 
           <aside class="summary-box">
             <h3>Summary</h3>
@@ -103,6 +103,22 @@
   <aside id="wishlistDrawer" class="drawer"><div class="drawer-head"><h3>Favorite</h3><button class="close-button" data-close-drawer aria-label="Close drawer">×</button></div><div id="wishlistItems" class="drawer-body"></div></aside>
 
   <div id="searchOverlay" class="overlay"><div class="modal search-modal"><button class="close-button modal-close" data-close-modal aria-label="Close search">×</button><p class="eyebrow">Coffee finder</p><h2 style="font-size:52px;">Caută în colecție</h2><div class="search-box"><input type="search" id="searchInput" placeholder="Ex: floral, espresso, Ethiopia..."><span>⌕</span></div><div id="searchResults" class="search-results"></div></div></div>
+
+  <div id="orderSuccessOverlay" class="overlay order-success-overlay" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle">
+    <div class="modal order-success-modal">
+      <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M14 25l7 7 14-16"></path></svg>
+      </div>
+      <p class="eyebrow">Comandă confirmată</p>
+      <h2 id="orderSuccessTitle">Mulțumim pentru comandă!</h2>
+      <p class="order-success-copy">Comanda ta a fost înregistrată și este pregătită pentru următorii pași.</p>
+      <div class="order-success-details">
+        <div><span>Număr comandă</span><strong id="orderNumber">CT-000000</strong></div>
+        <div><span>Total</span><strong id="orderSuccessTotal">0 RON</strong></div>
+      </div>
+      <a class="btn btn-primary" href="shop.html">Continuă cumpărăturile</a>
+    </div>
+  </div>
 
   <button class="chat-launcher" id="chatLauncher"><span class="bot-avatar"></span><span>BARISTA</span></button>
   <aside id="chatPanel" class="chat-panel"><div class="chat-header"><span class="bot-avatar"></span><div><strong>EVA • Barista AI</strong><span>ONLINE • READY TO BREW</span></div><button id="chatClose" class="chat-close" aria-label="Close chat">×</button></div><div class="chat-intro"><p class="eyebrow">Coffee concierge</p><h3>Cu ce cafea începem?</h3><p>Spune-mi ce gusturi îți plac și îți recomand ceva potrivit.</p></div><div class="chat-suggestions"><button data-chat-suggestion="Vreau ceva dulce și ciocolatos">Dulce & ciocolatos</button><button data-chat-suggestion="Îmi place cafeaua florală">Floral & elegant</button><button data-chat-suggestion="Vreau un espresso intens">Intens & puternic</button><button data-chat-suggestion="Ce cafea recomanzi?">Surprinde-mă</button></div><div id="chatMessages" class="chat-messages"></div><div class="chat-input-wrap"><input id="chatInput" type="text" placeholder="Scrie-i Baristei..."><button id="chatSend">→</button></div><div class="chat-status">Fuzzy matching active • Client-side NLP</div></aside>

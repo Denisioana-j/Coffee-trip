@@ -138,6 +138,13 @@ function removeCartItem(id) {
   renderCart();
 }
 
+function clearCart() {
+  state.cart = [];
+  saveStorage(CART_KEY, state.cart);
+  updateCounters();
+  renderCart();
+}
+
 function toggleWishlist(id) {
   const product = getProductById(id);
   if (!product) return;
@@ -767,6 +774,30 @@ function setupGlobalInteractions() {
     }
 
     window.location.href = 'checkout.html';
+  });
+
+  const checkoutForm = document.getElementById('checkoutForm');
+  checkoutForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!state.cart.length) {
+      showToast('Coș gol', 'Adaugă o cafea înainte de finalizare.');
+      return;
+    }
+
+    if (!checkoutForm.reportValidity()) return;
+
+    const orderTotal = cartSubtotal();
+    const orderNumber = `CT-${Date.now().toString().slice(-6)}`;
+    const orderNumberElement = document.getElementById('orderNumber');
+    const orderTotalElement = document.getElementById('orderSuccessTotal');
+
+    if (orderNumberElement) orderNumberElement.textContent = orderNumber;
+    if (orderTotalElement) orderTotalElement.textContent = formatPrice(orderTotal);
+
+    clearCart();
+    checkoutForm.reset();
+    openOverlay('orderSuccessOverlay');
   });
 
   document.getElementById('newsletterForm')?.addEventListener('submit', (event) => {
