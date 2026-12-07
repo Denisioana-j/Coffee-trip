@@ -65,9 +65,15 @@ const productRecords = [
   ['CT-061', 'Accesorii & Consumabile', 'Cântar Digital de Precizie cu Timer', 'Bucată, Acuratețe 0.1g, cronometru integrat', 145, true]
 ];
 
+const slugifyProductName = (name) => name
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
 window.COFFEE_TRIP_PRODUCTS = productRecords.map(([sku, category, name, specifications, price, isEstimatedPrice], index) => {
-  const isCoffee = category === 'Cafea de Origine' || category === 'Cafea Rară' || category === 'Blenduri de Cafea';
-  const image = isCoffee ? `assets/img/img${(index % 3) + 1}.jpg` : 'assets/img/image.png';
+  const image = `assets/images/products/${slugifyProductName(name)}.jpg`;
 
   return {
     id: index + 1,
