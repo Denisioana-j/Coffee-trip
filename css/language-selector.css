@@ -1,0 +1,72 @@
+.language-switcher {
+  position: relative;
+  z-index: 20;
+}
+
+.language-switcher-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 52px;
+  height: 39px;
+  padding: 0 5px;
+  color: #f2ede2;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 1px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.language-switcher-trigger svg,
+.language-option svg {
+  display: block;
+  width: 20px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(239, 227, 206, .22);
+}
+
+.language-switcher-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 140px;
+  padding: 5px;
+  background: #231712;
+  border: 1px solid rgba(0, 112, 74, .65);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 8px;
+  color: #f4efe6;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.language-option:hover,
+.language-option[aria-checked="true"] {
+  background: #1e3932;
+}
+
+@media (max-width: 760px) {
+  .language-switcher-trigger {
+    width: 47px;
+    height: 34px;
+  }
+}
