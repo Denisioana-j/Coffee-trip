@@ -882,42 +882,50 @@
 
         .atelier-grid {
             display: grid;
-            grid-template-columns: .9fr 1fr;
-            gap: 120px;
+            grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+            gap: clamp(36px, 7vw, 88px);
             align-items: center;
         }
 
-        .atelier-image {
-            min-height: 650px;
+        .atelier-media {
             position: relative;
+            width: 100%;
+            min-width: 0;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
-
-            background:
-                radial-gradient(circle at 75% 25%, rgba(184,138,69,.18), transparent 24%),
-                linear-gradient(145deg,#24211b,#0b0b09);
+            border: 1px solid rgba(135, 99, 47, .24);
+            border-radius: 8px;
+            background: #0b0b09;
+            box-shadow: 0 12px 30px rgba(62, 45, 24, .12);
         }
 
-        .atelier-image::before {
-            content: "ATELIER";
+        .atelier-video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .atelier-media-label {
             position: absolute;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            color: #615b51;
+            top: 14px;
+            left: 14px;
+            padding: 7px 9px;
+            border: 1px solid rgba(242, 237, 226, .2);
+            border-radius: 2px;
+            background: rgba(8, 8, 7, .68);
+            color: var(--cream);
             font-size: 8px;
-            letter-spacing: 4px;
+            letter-spacing: 1.5px;
+            pointer-events: none;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity .35s ease, transform .35s ease;
         }
 
-        .atelier-image::after {
-            content: "";
-            width: 260px;
-            height: 260px;
-            border: 1px solid rgba(216,180,116,.14);
-            border-radius: 50%;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%,-50%);
+        .atelier-media.is-playing .atelier-media-label {
+            opacity: 0;
+            transform: translateY(-4px);
         }
 
         .atelier-copy {
@@ -1903,8 +1911,8 @@
                 grid-template-columns: 1fr;
             }
 
-            .atelier-image {
-                min-height: 480px;
+            .atelier-grid {
+                gap: 48px;
             }
 
             .story-right {
@@ -2313,7 +2321,21 @@
 
             <div class="container atelier-grid">
 
-                <div class="atelier-image reveal"></div>
+                <div class="atelier-media reveal">
+                    <video
+                        class="atelier-video"
+                        src="assets/spot.MOV"
+                        poster="assets/atelier-poster.jpg"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        Browserul tău nu acceptă redarea video HTML5.
+                    </video>
+                    <span class="atelier-media-label" aria-hidden="true">
+                        4K · DIN ATELIER
+                    </span>
+                </div>
 
                 <div class="atelier-copy reveal">
 
@@ -4706,6 +4728,19 @@
         /* ==========================================================
            INITIALIZATION
         ========================================================== */
+
+        const atelierMedia = document.querySelector(".atelier-media");
+        const atelierVideo = atelierMedia
+            ? atelierMedia.querySelector("video")
+            : null;
+
+        if (atelierMedia && atelierVideo) {
+            atelierVideo.addEventListener(
+                "playing",
+                () => atelierMedia.classList.add("is-playing"),
+                { once: true }
+            );
+        }
 
         window.addEventListener(
             "load",
