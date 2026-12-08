@@ -1,6 +1,6 @@
 const productRecords = [
   ['CT-062', 'Blenduri de Cafea', 'Lavazza Gusto Pieno (Boabe)', 'Pungă 1kg, note lemnoase, dulce, cremos', 75, true],
-  ['CT-062', 'Blenduri de Cafea', 'Lavazza Gusto Forte (Boabe)', 'Pungă 1kg, senzatie tare, aspru si cremos', 80, true],
+  ['CT-065', 'Blenduri de Cafea', 'Lavazza Gusto Forte (Boabe)', 'Pungă 1kg, senzatie tare, aspru si cremos', 80, true],
   ['CT-063', 'Blenduri de Cafea', 'Carraro Globo Marrone (Boabe)', 'Pungă 1kg, Corp plin, intens, robust', 70, true],
   ['CT-064', 'Blenduri de Cafea', 'Carraro Globo Oro (Boabe)', 'Pungă 1kg, floral, dulce, arabica 70% robust 30%', 68, true],
   ['CT-001', 'Cafea de Origine', 'Etiopia Yirgacheffe (Boabe)', 'Pungă 250g, Note florale', 140, false],
@@ -82,7 +82,6 @@ window.COFFEE_TRIP_PRODUCTS = productRecords.map(([sku, category, name, specific
     name,
     specifications,
     price,
-    priceLabel: `${price} RON`,
     isEstimatedPrice,
     origin: '',
     weight: specifications,
@@ -97,5 +96,35 @@ window.COFFEE_TRIP_PRODUCTS = productRecords.map(([sku, category, name, specific
     collection: category
   };
 });
+
+window.CoffeeTripCatalog = {
+  currency: 'RON',
+  locale: 'ro-RO',
+  getProductById(id) {
+    const identifier = String(id);
+    return window.COFFEE_TRIP_PRODUCTS.find((product) =>
+      product.sku === identifier || product.id === Number(identifier)
+    ) || null;
+  },
+  formatPrice(value) {
+    return `${Number(value).toLocaleString(this.locale)} ${this.currency}`;
+  },
+  getPriceLabel(product) {
+    return product ? this.formatPrice(product.price) : '';
+  },
+  hydrate(root = document) {
+    root.querySelectorAll('[data-product-id][data-product-field]').forEach((element) => {
+      const product = this.getProductById(element.dataset.productId);
+      if (!product) return;
+
+      const field = element.dataset.productField;
+      if (field === 'price') {
+        element.textContent = this.getPriceLabel(product);
+      } else if (Object.prototype.hasOwnProperty.call(product, field)) {
+        element.textContent = String(product[field]);
+      }
+    });
+  }
+};
 
 window.COFFEE_TRIP_REVIEWS = {};

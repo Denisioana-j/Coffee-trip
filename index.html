@@ -3114,6 +3114,27 @@
         let cart = loadStorage(CART_KEY, []);
         let wishlist = loadStorage(WISHLIST_KEY, []);
 
+        cart = cart.map(item => {
+            const product = products.find(entry => entry.id === Number(item.id));
+            if (!product) return null;
+
+            return {
+                id: product.id,
+                sku: product.sku,
+                name: product.name,
+                category: product.category,
+                specifications: product.specifications,
+                price: product.price,
+                isEstimatedPrice: product.isEstimatedPrice,
+                image: product.image,
+                quantity: Math.max(1, Number(item.quantity) || 1)
+            };
+        }).filter(Boolean);
+
+        wishlist = wishlist.filter(id =>
+            products.some(product => product.id === Number(id))
+        );
+
 
         function loadStorage(key, fallback) {
 
@@ -3159,7 +3180,9 @@
         ========================================================== */
 
         function formatPrice(value) {
-            return `${Number(value).toLocaleString("ro-RO")} RON`;
+            return window.CoffeeTripCatalog
+                ? window.CoffeeTripCatalog.formatPrice(value)
+                : `${Number(value).toLocaleString("ro-RO")} RON`;
         }
 
         function priceEstimateNote(product) {

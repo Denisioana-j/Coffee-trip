@@ -68,11 +68,13 @@
   }
 
   function priceLabel(product) {
-    const locales = { ro: 'ro-RO', en: 'en-US', fr: 'fr-FR', es: 'es-ES' };
     const estimated = product.isEstimatedPrice
       ? ` (${text('estimativ', 'estimated', 'estimatif', 'estimativo')})`
       : '';
-    return `${Number(product.price).toLocaleString(locales[lang()])} RON${estimated}`;
+    const formatted = window.CoffeeTripCatalog
+      ? window.CoffeeTripCatalog.getPriceLabel(product)
+      : `${Number(product.price).toLocaleString('ro-RO')} RON`;
+    return `${formatted}${estimated}`;
   }
 
   function describe(product) {

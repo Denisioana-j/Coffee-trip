@@ -95,8 +95,9 @@ function saveChatHistory(history) {
 }
 
 function formatProductPrice(product) {
-  const locale = window.CoffeeTripI18n ? window.CoffeeTripI18n.locale : 'ro-RO';
-  return `${Number(product.price).toLocaleString(locale)} RON`;
+  return window.CoffeeTripCatalog
+    ? window.CoffeeTripCatalog.getPriceLabel(product)
+    : `${Number(product.price).toLocaleString(window.CoffeeTripI18n ? window.CoffeeTripI18n.locale : 'ro-RO')} RON`;
 }
 
 function initChatbot() {

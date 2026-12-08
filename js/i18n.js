@@ -736,7 +736,7 @@
     ['CT-060', 'Râșniță Manuală Ceramic', 'Ceramic Hand Grinder', 'Moulin manuel en céramique', 'Molinillo manual de cerámica', 'Bucată, corp inox, reglaj granulație', 'Single piece, stainless-steel body, adjustable grind', 'À l’unité, corps en inox, mouture réglable', 'Unidad, cuerpo de acero inoxidable, molienda regulable'],
     ['CT-061', 'Cântar Digital de Precizie cu Timer', 'Digital Precision Scale with Timer', 'Balance digitale de précision avec minuteur', 'Báscula digital de precisión con temporizador', 'Bucată, Acuratețe 0.1g, cronometru integrat', 'Single piece, 0.1 g accuracy, built-in timer', 'À l’unité, précision de 0,1 g, chronomètre intégré', 'Unidad, precisión de 0,1 g, cronómetro integrado'],
     ['CT-062', 'Lavazza Gusto Pieno (Boabe)', 'Lavazza Gusto Pieno (Whole Beans)', 'Lavazza Gusto Pieno (Grains)', 'Lavazza Gusto Pieno (Grano)', 'Pungă 1kg, note lemnoase, dulce, cremos', '1 kg bag, woody, sweet and creamy notes', 'Sachet 1 kg, notes boisées, douces et crémeuses', 'Bolsa de 1 kg, notas amaderadas, dulces y cremosas'],
-    ['CT-062', 'Lavazza Gusto Forte (Boabe)', 'Lavazza Gusto Forte (Whole Beans)', 'Lavazza Gusto Forte (Grains)', 'Lavazza Gusto Forte (Grano)', 'Pungă 1kg, senzatie tare, aspru si cremos', '1 kg bag, strong, bold and creamy', 'Sachet 1 kg, fort, puissant et crémeux', 'Bolsa de 1 kg, intenso, áspero y cremoso'],
+    ['CT-065', 'Lavazza Gusto Forte (Boabe)', 'Lavazza Gusto Forte (Whole Beans)', 'Lavazza Gusto Forte (Grains)', 'Lavazza Gusto Forte (Grano)', 'Pungă 1kg, senzatie tare, aspru si cremos', '1 kg bag, strong, bold and creamy', 'Sachet 1 kg, fort, puissant et crémeux', 'Bolsa de 1 kg, intenso, áspero y cremoso'],
     ['CT-063', 'Carraro Globo Marrone (Boabe)', 'Carraro Globo Marrone (Whole Beans)', 'Carraro Globo Marrone (Grains)', 'Carraro Globo Marrone (Grano)', 'Pungă 1kg, Corp plin, intens, robust', '1 kg bag, full-bodied, intense and robust', 'Sachet 1 kg, corsé, intense et robuste', 'Bolsa de 1 kg, con cuerpo, intenso y robusto'],
     ['CT-064', 'Carraro Globo Oro (Boabe)', 'Carraro Globo Oro (Whole Beans)', 'Carraro Globo Oro (Grains)', 'Carraro Globo Oro (Grano)', 'Pungă 1kg, floral, dulce, arabica 70% robust 30%', '1 kg bag, floral and sweet, 70% Arabica / 30% Robusta', 'Sachet 1 kg, floral et doux, 70 % arabica / 30 % robusta', 'Bolsa de 1 kg, floral y dulce, 70 % arábica / 30 % robusta']
   ];
@@ -775,7 +775,10 @@
   });
 
   const productTranslations = new Map();
-  productRows.forEach(([sku, sourceName, enName, frName, esName, sourceSpecs, enSpecs, frSpecs, esSpecs]) => {
+  productRows.forEach(([sku, sourceNameRow, enName, frName, esName, sourceSpecsRow, enSpecs, frSpecs, esSpecs]) => {
+    const catalogProduct = window.CoffeeTripCatalog?.getProductById(sku);
+    const sourceName = catalogProduct?.name || sourceNameRow;
+    const sourceSpecs = catalogProduct?.specifications || sourceSpecsRow;
     const categorySource = {
       'CT-001': 'Cafea de Origine',
       'CT-008': 'Blenduri de Cafea',
@@ -827,7 +830,7 @@
   function productCategoryForSku(sku, sources) {
     const id = Number(sku.slice(3));
     if (id <= 7 || id === 8 || (id >= 44 && id <= 49)) return 'Cafea de Origine';
-    if ((id >= 9 && id <= 14) || (id >= 51 && id <= 52) || (id >= 62 && id <= 64)) return 'Blenduri de Cafea';
+    if ((id >= 9 && id <= 14) || (id >= 51 && id <= 52) || (id >= 62 && id <= 65)) return 'Blenduri de Cafea';
     if ((id >= 15 && id <= 24) || (id >= 53 && id <= 55)) return 'Ceaiuri Premium';
     if ((id >= 25 && id <= 32) || (id >= 56 && id <= 57)) return 'Mirodenii & Condimente';
     if ((id >= 33 && id <= 36) || id === 58) return 'Siropuri Artizanale';

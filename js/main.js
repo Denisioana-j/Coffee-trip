@@ -15,6 +15,11 @@ const state = {
   newsletter: loadStorage(NEWSLETTER_KEY, [])
 };
 
+state.cart = reconcileCart(state.cart);
+state.wishlist = state.wishlist.filter((id) =>
+  window.COFFEE_TRIP_PRODUCTS.some((product) => product.id === Number(id))
+);
+
 function loadStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -29,11 +34,15 @@ function saveStorage(key, value) {
 }
 
 function formatPrice(value) {
-  return `${Number(value).toLocaleString('ro-RO')} RON`;
+  return window.CoffeeTripCatalog
+    ? window.CoffeeTripCatalog.formatPrice(value)
+    : `${Number(value).toLocaleString('ro-RO')} RON`;
 }
 
 function getPriceLabel(product) {
-  return product?.priceLabel || (product ? formatPrice(product.price) : '');
+  return window.CoffeeTripCatalog
+    ? window.CoffeeTripCatalog.getPriceLabel(product)
+    : (product?.priceLabel || (product ? formatPrice(product.price) : ''));
 }
 
 function getEstimatedPriceNote(product) {
@@ -78,8 +87,30 @@ function updateCounters() {
 }
 
 function getProductById(id) {
-  const identifier = String(id);
-  return window.COFFEE_TRIP_PRODUCTS.find((product) => product.sku === identifier || product.id === Number(identifier));
+  return window.CoffeeTripCatalog
+    ? window.CoffeeTripCatalog.getProductById(id)
+    : window.COFFEE_TRIP_PRODUCTS.find((product) => product.sku === String(id) || product.id === Number(id));
+}
+
+function reconcileCart(items) {
+  return (Array.isArray(items) ? items : []).map((item) => {
+    const product = getProductById(item.id);
+    if (!product) return null;
+
+    return {
+      id: product.id,
+      name: product.name,
+      sku: product.sku,
+      origin: product.origin,
+      category: product.category,
+      specifications: product.specifications,
+      price: product.price,
+      isEstimatedPrice: product.isEstimatedPrice,
+      image: product.image,
+      weight: product.weight,
+      quantity: Math.max(1, Number(item.quantity) || 1)
+    };
+  }).filter(Boolean);
 }
 
 function isFavorite(id) {
@@ -1025,6 +1056,7 @@ function initPage() {
   setupGlobalInteractions();
   ensureJourneyLinks();
   setupRevealObserver();
+  if (window.CoffeeTripCatalog) window.CoffeeTripCatalog.hydrate();
 
   const loader = document.getElementById('loader');
   if (loader) {
