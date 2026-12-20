@@ -59,13 +59,49 @@ function escapeHTML(value) {
 }
 
 function showToast(title, message) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  document.getElementById('toastTitle').textContent = title;
-  document.getElementById('toastMessage').textContent = message;
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    document.body.appendChild(toast);
+  }
+
+  const cartAdd = /adăugat în coș/i.test(title);
+  if (cartAdd) {
+    toast.className = 'toast cart-toast';
+    toast.innerHTML = `
+      <button type="button" class="cart-toast-close" aria-label="Închide">×</button>
+      <div class="cart-toast-icon" aria-hidden="true">✓</div>
+      <div class="cart-toast-copy">
+        <strong>Produs adăugat în coș</strong>
+        <p>${escapeHTML(message)}</p>
+        <a href="cart.html">Vezi coșul</a>
+      </div>
+      <div class="cart-toast-progress"></div>`;
+    toast.querySelector('.cart-toast-close').addEventListener('click', () => {
+      clearTimeout(window.toastTimer);
+      toast.classList.remove('visible');
+    });
+  } else {
+    toast.className = 'toast';
+    toast.innerHTML = `<strong id="toastTitle">${escapeHTML(title)}</strong><p id="toastMessage">${escapeHTML(message)}</p>`;
+  }
+
+  void toast.offsetWidth;
   toast.classList.add('visible');
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
+  window.toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
+  if (cartAdd) {
+    toast.onmouseenter = () => {
+      clearTimeout(window.toastTimer);
+      toast.classList.add('paused');
+    };
+    toast.onmouseleave = () => {
+      toast.classList.remove('paused');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
+    };
+  }
 }
 
 function updateCounters() {
@@ -144,7 +180,7 @@ function addToCart(productId, quantity = 1) {
   saveStorage(CART_KEY, state.cart);
   updateCounters();
   renderCart();
-  showToast('Adăugat în coș', `${product.name} × ${quantity}`);
+  showToast('Produs adăugat în coș', `${product.name} × ${quantity}`);
 }
 
 function changeCartQuantity(id, delta) {
@@ -184,6 +220,7 @@ function toggleWishlist(id) {
   }
 
   saveStorage(WISHLIST_KEY, state.wishlist);
+  window.CoffeeTripAuth?.syncWishlist(state.wishlist);
   updateCounters();
   renderWishlist();
   renderProductCards();
@@ -1079,5 +1116,11 @@ function initPage() {
     }
   });
 }
+
+document.addEventListener('coffeeTrip:authchange', () => {
+  state.wishlist = loadStorage(WISHLIST_KEY, []);
+  renderWishlist();
+  updateCounters();
+});
 
 window.addEventListener('DOMContentLoaded', initPage);

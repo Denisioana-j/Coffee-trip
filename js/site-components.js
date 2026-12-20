@@ -28,9 +28,9 @@ function renderSharedFooter() {
         </div>
         <div class="footer-col">
           <div class="footer-title">CONTACT</div>
-          <p>București, România</p>
-          <p>hello@coffeetrip.ro</p>
-          <p>+40 700 000 000</p>
+          <p>Bd. Gării 25, Focșani</p>
+          <p><a href="mailto:Coffe.Trip.cemk@gmail.com">Coffe.Trip.cemk@gmail.com</a></p>
+          <p><a href="tel:+40237212544">0237212544</a></p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -42,3 +42,9 @@ function renderSharedFooter() {
 }
 
 window.addEventListener('DOMContentLoaded', renderSharedFooter);
+
+if (!document.querySelector('script[src="js/auth.js"]') && !document.querySelector('script[src="/js/auth.js"]')) {
+  const authScript = document.createElement('script');
+  authScript.src = 'js/auth.js';
+  document.body.appendChild(authScript);
+}

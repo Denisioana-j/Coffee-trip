@@ -446,10 +446,10 @@
       title = text('Metode de plată', 'Payment methods', 'Modes de paiement', 'Métodos de pago');
     } else if (has(source, ['telefon', 'phone number', 'numero de telephone', 'numero de telefono', 'email', 'adresa de email', 'program', 'opening hours', 'horaires', 'horario'])) {
       answer = text(
-        'Contactul afișat în site este hello@coffeetrip.ro și +40 700 000 000. Locatia este Bulevardul Gării 25, Focșani. Programul exact nu este publicat în catalog.',
-        'The site lists hello@coffeetrip.ro and +40 700 000 000. The location is 25 Bulevardul Gării, Focșani. Exact opening hours are not published in the catalogue.',
-        'Le site indique hello@coffeetrip.ro et +40 700 000 000. L’adresse est 25 Bulevardul Gării, Focșani. Les horaires exacts ne sont pas publiés.',
-        'El sitio indica hello@coffeetrip.ro y +40 700 000 000. La ubicación es Bulevardul Gării 25, Focșani. El horario exacto no está publicado.'
+        'Contactul afișat în site este Coffe.Trip.cemk@gmail.com și 0237212544. Locatia este Bd. Gării 25, Focșani. Programul exact nu este publicat în catalog.',
+        'The site lists Coffe.Trip.cemk@gmail.com and 0237212544. The location is Bd. Gării 25, Focșani. Exact opening hours are not published in the catalogue.',
+        'Le site indique Coffe.Trip.cemk@gmail.com et 0237212544. L’adresse est Bd. Gării 25, Focșani. Les horaires exacts ne sont pas publiés.',
+        'El sitio indica Coffe.Trip.cemk@gmail.com y 0237212544. La ubicación es Bd. Gării 25, Focșani. El horario exacto no está publicado.'
       );
       title = text('Contact Coffee Trip', 'Coffee Trip contact', 'Contact Coffee Trip', 'Contacto Coffee Trip');
     } else if (has(source, ['bulevardul garii', 'bulevardul gari', 'locatie', 'adresa', 'address', 'adresse', 'ubicacion', 'where are', 'where is your shop', 'unde sunteti', 'unde este magazinul'])) {

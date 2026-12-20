@@ -263,7 +263,9 @@
     [['Get in touch'], 'Ia legătura cu noi', 'Get in touch', 'Contactez-nous', 'Ponte en contacto'],
     [['Gifting'], 'Cadouri', 'Gifting', 'Cadeaux', 'Regalos'],
     [['Great coffee isn’t merely consumed.'], 'Cafeaua bună nu se consumă pur și simplu.', 'Great coffee isn’t merely consumed.', 'Un grand café ne se contente pas d’être bu.', 'El buen café no solo se consume.'],
-    [['hello@coffeetrip.ro'], 'hello@coffeetrip.ro', 'hello@coffeetrip.ro', 'hello@coffeetrip.ro', 'hello@coffeetrip.ro'],
+    [['Coffe.Trip.cemk@gmail.com'], 'Coffe.Trip.cemk@gmail.com', 'Coffe.Trip.cemk@gmail.com', 'Coffe.Trip.cemk@gmail.com', 'Coffe.Trip.cemk@gmail.com'],
+    [['0237212544'], '0237212544', '0237212544', '0237212544', '0237212544'],
+    [['Bd. Gării 25, Focșani'], 'Bd. Gării 25, Focșani', 'Bd. Gării 25, Focșani', 'Bd. Gării 25, Focșani', 'Bd. Gării 25, Focșani'],
     [['House blends'], 'Blenduri ale casei', 'House blends', 'Assemblages maison', 'Mezclas de la casa'],
     [['How to choose your daily coffee'], 'Cum să alegi cafeaua de zi cu zi', 'How to choose your daily coffee', 'Comment choisir son café au quotidien', 'Cómo elegir tu café de cada día'],
     [['Insights on selected origins, roast clarity, brewing methods and the small details that make coffee feel extraordinary.'], 'Idei despre origini alese, prăjire clară, metode de preparare și detaliile care fac cafeaua extraordinară.', 'Insights on selected origins, roast clarity, brewing methods and the details that make coffee feel extraordinary.', 'Regards sur les origines, la torréfaction, les méthodes de préparation et les détails qui rendent le café exceptionnel.', 'Ideas sobre orígenes seleccionados, tueste, métodos de preparación y detalles que hacen extraordinario al café.'],
@@ -402,7 +404,7 @@
     [['Selection'], 'Selecție', 'Selection', 'Sélection', 'Selección'],
     [['Ritual'], 'Ritual', 'Ritual', 'Rituel', 'Ritual'],
     [['House style'], 'Stilul casei', 'House style', 'Style maison', 'Estilo de la casa'],
-    [['19 Atelier Street'], 'Bulevardul Gării 25', 'Bulevardul Gării 25', 'Bulevardul Gării 25', 'Bulevardul Gării 25'],
+    [['19 Atelier Street'], 'Bd. Gării 25', 'Bd. Gării 25', 'Bd. Gării 25', 'Bd. Gării 25'],
     [['Old Town, Bucharest'], 'Focșani', 'Focșani', 'Focșani', 'Focșani'],
     ,[['Page Not Found | Coffee Trip'], 'Pagină negăsită | Coffee Trip', 'Page not found | Coffee Trip', 'Page introuvable | Coffee Trip', 'Página no encontrada | Coffee Trip']
     ,[['We lost the trail.'], 'Am pierdut urma.', 'We lost the trail.', 'Nous avons perdu la piste.', 'Hemos perdido el rastro.']
@@ -561,7 +563,7 @@
     [['Your name', 'Numele tău'], 'Numele tău', 'Your name', 'Votre nom', 'Tu nombre'],
     [['Stradă, număr, apartament'], 'Stradă, număr, apartament', 'Street, number, apartment', 'Rue, numéro, appartement', 'Calle, número, piso'],
     [['Old Town, Bucharest'], 'Focșani', 'Focșani', 'Focșani', 'Focșani'],
-    [['19 Atelier Street'], 'Bulevardul Gării 25', 'Bulevardul Gării 25', 'Bulevardul Gării 25', 'Bulevardul Gării 25'],
+    [['19 Atelier Street'], 'Bd. Gării 25', 'Bd. Gării 25', 'Bd. Gării 25', 'Bd. Gării 25'],
     [['Bulevardul Gării 25, Focșani'], 'Bulevardul Gării 25, Focșani', 'Bulevardul Gării 25, Focșani', 'Bulevardul Gării 25, Focșani', 'Bulevardul Gării 25, Focșani'],
     [['Open navigation'], 'Deschide meniul de navigare', 'Open navigation', 'Ouvrir la navigation', 'Abrir navegación'],
     [['Search'], 'Caută', 'Search', 'Rechercher', 'Buscar'],
