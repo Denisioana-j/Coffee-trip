@@ -710,6 +710,10 @@ function setupGlobalInteractions() {
   });
 
   document.addEventListener('click', (event) => {
+    const clickedLink = event.target.closest('a');
+    const href = clickedLink?.getAttribute('href') || '';
+    if (href.startsWith('mailto:') || href.startsWith('tel:')) return;
+
     const add = event.target.closest('[data-add-cart]');
     const favorite = event.target.closest('[data-favorite]');
     const cartPlus = event.target.closest('[data-cart-plus]');

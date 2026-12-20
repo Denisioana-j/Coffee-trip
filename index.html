@@ -2659,7 +2659,7 @@
 
                         <p>Bd. Gării 25, Focșani</p>
                         <p><a href="mailto:Coffe.Trip.cemk@gmail.com">Coffe.Trip.cemk@gmail.com</a></p>
-                        <p><a href="tel:+40237212544">0237212544</a></p>
+                        <p><a href="tel:+40237212544">0237 212 544</a></p>
 
                     </div>
 
@@ -2961,7 +2961,7 @@
                                 <input
                                     type="tel"
                                     required
-                                    placeholder="0237212544"
+                                    placeholder="0237 212 544"
                                     name="phone"
                                 >
                             </div>
@@ -3884,6 +3884,19 @@
         document.addEventListener(
             "click",
             event => {
+            const clickedLink =
+                event.target.closest("a");
+            const href =
+                clickedLink
+                    ? clickedLink.getAttribute("href") || ""
+                    : "";
+
+            if (
+                href.startsWith("mailto:") ||
+                href.startsWith("tel:")
+            ) {
+                return;
+            }
 
                 const add =
                     event.target.closest(

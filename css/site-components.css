@@ -258,6 +258,17 @@ footer#contact .footer-col p {
   font-size: 9px;
 }
 
+.site-footer a[href^="mailto:"],
+.site-footer a[href^="tel:"],
+footer#contact a[href^="mailto:"],
+footer#contact a[href^="tel:"],
+.footer-links a[href^="mailto:"],
+.footer-links a[href^="tel:"] {
+  pointer-events: auto;
+  position: relative;
+  z-index: 5;
+}
+
 .site-footer .footer-links a:hover,
 footer#contact .footer-col a:hover { color: var(--cream); }
 

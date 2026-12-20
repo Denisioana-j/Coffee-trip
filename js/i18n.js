@@ -264,7 +264,7 @@
     [['Gifting'], 'Cadouri', 'Gifting', 'Cadeaux', 'Regalos'],
     [['Great coffee isn’t merely consumed.'], 'Cafeaua bună nu se consumă pur și simplu.', 'Great coffee isn’t merely consumed.', 'Un grand café ne se contente pas d’être bu.', 'El buen café no solo se consume.'],
     [['Coffe.Trip.cemk@gmail.com'], 'Coffe.Trip.cemk@gmail.com', 'Coffe.Trip.cemk@gmail.com', 'Coffe.Trip.cemk@gmail.com', 'Coffe.Trip.cemk@gmail.com'],
-    [['0237212544'], '0237212544', '0237212544', '0237212544', '0237212544'],
+    [['0237 212 544'], '0237 212 544', '0237 212 544', '0237 212 544', '0237 212 544'],
     [['Bd. Gării 25, Focșani'], 'Bd. Gării 25, Focșani', 'Bd. Gării 25, Focșani', 'Bd. Gării 25, Focșani', 'Bd. Gării 25, Focșani'],
     [['House blends'], 'Blenduri ale casei', 'House blends', 'Assemblages maison', 'Mezclas de la casa'],
     [['How to choose your daily coffee'], 'Cum să alegi cafeaua de zi cu zi', 'How to choose your daily coffee', 'Comment choisir son café au quotidien', 'Cómo elegir tu café de cada día'],

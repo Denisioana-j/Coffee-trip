@@ -30,7 +30,7 @@ function renderSharedFooter() {
           <div class="footer-title">CONTACT</div>
           <p>Bd. Gării 25, Focșani</p>
           <p><a href="mailto:Coffe.Trip.cemk@gmail.com">Coffe.Trip.cemk@gmail.com</a></p>
-          <p><a href="tel:+40237212544">0237212544</a></p>
+          <p><a href="tel:+40237212544">0237 212 544</a></p>
         </div>
       </div>
       <div class="footer-bottom">
